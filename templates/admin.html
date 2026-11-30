@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAWKEYE // Red Pill Admin HUD</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/hawkeye.css') }}" />
+</head>
+<body class="admin-mode">
+  <header class="topbar">
+    <div class="topbar-inner wide">
+      <a href="/" class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="8" />
+          <circle cx="12" cy="12" r="2" fill="currentColor" />
+          <line x1="12" y1="1" x2="12" y2="5" />
+          <line x1="12" y1="19" x2="12" y2="23" />
+          <line x1="1" y1="12" x2="5" y2="12" />
+          <line x1="19" y1="12" x2="23" y2="12" />
+        </svg>
+        <span class="brand-name">HAWKEYE</span>
+        <span class="brand-sys">// RED PILL HUD</span>
+      </a>
+
+      <div class="topbar-right">
+        <span class="brand-sys" style="color:var(--muted)">{{ engine }}</span>
+        <a href="/user" class="nav-switch">BLUE PILL</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container wide">
+    <form id="searchForm" class="command-bar admin-bar" autocomplete="off">
+      <span class="command-prefix">&gt;_</span>
+      <input id="kw" class="command-input" type="text" placeholder="Target name (e.g. hindmovie, yts, zerodha)..." />
+      <input id="verify" class="command-input verify-input" type="text" placeholder="Optional content filter..." />
+      <button id="stopBtn" type="button" class="stop-btn" style="display:none">ABORT</button>
+      <button id="startBtn" type="submit" class="lock-btn orange-btn">
+        <span>Lock Target</span>
+      </button>
+    </form>
+
+    <div class="hud-strip">
+      <div class="hud-metric"><span>PROBED</span><strong id="cChecked">0</strong></div>
+      <div class="hud-metric live"><span>200 LIVE</span><strong id="cLive">0</strong></div>
+      <div class="hud-metric warn"><span>WAF / PARKED</span><strong id="cOther">0</strong></div>
+      <div class="hud-metric dead"><span>BLOCKED / TIMEOUT</span><strong id="cBlocked">0</strong></div>
+      <div class="hud-metric"><span>NXDOMAIN</span><strong id="cDead">0</strong></div>
+    </div>
+
+    <div class="scan-meta-bar">
+      <span id="statusText">Armed — enter a target name to stream verbose diagnostics.</span>
+      <span id="fpPill" class="fp-pill" style="display:none"></span>
+    </div>
+
+    <section class="console-box">
+      <div class="console-head">
+        <span class="console-title-wrap">
+          <span class="pulse-dot orange"></span>
+          <span>VERBOSE TELEMETRY &amp; FAILURE TRACE</span>
+        </span>
+        <div class="console-actions">
+          <button type="button" id="autoScrollBtn" class="mini-pill-btn active">AUTO-SCROLL: ON</button>
+          <button type="button" id="clearLogBtn" class="mini-pill-btn">CLEAR</button>
+        </div>
+      </div>
+      <div id="telemetryLog" class="console-body">
+        <div class="log-line log-info">[--:--:--] [READY] Hawkeye Red Pill diagnostic stream standing by...</div>
+      </div>
+    </section>
+
+    <div class="filter-row">
+      <button type="button" class="filter-chip active" data-filter="all">ALL RESOLVING</button>
+      <button type="button" class="filter-chip" data-filter="live">200 LIVE</button>
+      <button type="button" class="filter-chip" data-filter="waf">WAF / PARKED</button>
+      <button type="button" class="filter-chip" data-filter="blocked">BLOCKED / TIMEOUT</button>
+    </div>
+
+    <div class="table-shell">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th style="width:48px">#</th>
+            <th style="width:22%">Domain &amp; Redirect</th>
+            <th style="width:142px">Status</th>
+            <th style="width:175px">IP / Latency</th>
+            <th style="width:110px">Seen / Source</th>
+            <th>Title, Description &amp; Diagnostic</th>
+          </tr>
+        </thead>
+        <tbody id="tbody">
+          <tr><td colspan="6" style="text-align:center;padding:36px;color:var(--muted)">No targets locked yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer class="footer">
+    HAWKEYE RED PILL HUD &middot; Press <span class="kbd">/</span> to focus target input
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

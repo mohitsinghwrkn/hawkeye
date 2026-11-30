@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAWKEYE // Minimal Domain Radar</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/hawkeye.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="8" />
+          <circle cx="12" cy="12" r="2" fill="currentColor" />
+          <line x1="12" y1="1" x2="12" y2="5" />
+          <line x1="12" y1="19" x2="12" y2="23" />
+          <line x1="1" y1="12" x2="5" y2="12" />
+          <line x1="19" y1="12" x2="23" y2="12" />
+        </svg>
+        <span class="brand-name">HAWKEYE</span>
+        <span class="brand-sys">// HAWKEYE.SYS</span>
+      </a>
+
+      <div class="topbar-right">
+        <div class="mode-toggle" role="group" aria-label="View Mode">
+          <button type="button" class="mode-btn active" data-mode="clean">CLEAN</button>
+          <button type="button" class="mode-btn" data-mode="telemetry">TELEMETRY</button>
+        </div>
+        <a href="/admin" class="nav-switch">RED PILL</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="hero">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>PRECISION TARGETING // ZERO BLOAT</span>
+      </div>
+
+      <h1 class="hero-title">
+        One shot. Every <span class="grad-accent">live domain.</span>
+      </h1>
+
+      <p class="hero-sub">
+        Enter any brand or website name to surface verified active domains, mirrors, and TLD endpoints in milliseconds.
+      </p>
+
+      <form id="searchForm" class="command-bar" autocomplete="off">
+        <span class="command-prefix">&gt;_</span>
+        <input
+          id="kw"
+          class="command-input"
+          type="text"
+          placeholder="Enter target name (e.g. hindmovie, yts, zerodha)..."
+          aria-label="Target domain name"
+        />
+        <button id="stopBtn" type="button" class="stop-btn" style="display:none">STOP</button>
+        <button id="startBtn" type="submit" class="lock-btn">
+          <span>Lock Target</span>
+        </button>
+      </form>
+
+      <div class="preset-row">
+        <span class="preset-label">PRESETS:</span>
+        <button type="button" class="preset-chip" data-preset="hindmovie">hindmovie</button>
+        <button type="button" class="preset-chip" data-preset="yts">yts</button>
+        <button type="button" class="preset-chip" data-preset="zerodha">zerodha</button>
+      </div>
+    </section>
+
+    <div class="scan-meta-bar">
+      <span id="statusText">Ready — enter a target name or pick a preset above.</span>
+      <span class="count-badge">LIVE URLS: <strong id="liveCount">0</strong></span>
+    </div>
+
+    <section id="resultsList" class="results-list" aria-live="polite">
+      <div class="empty-state">Verified live domains will appear here in real time.</div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    HAWKEYE TACTICAL RADAR &middot; Press <span class="kbd">/</span> to focus input &middot; ISP blocking a link? Enable <strong style="color:var(--muted)">Cloudflare WARP (1.1.1.1)</strong>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/user.js') }}"></script>
+</body>
+</html>

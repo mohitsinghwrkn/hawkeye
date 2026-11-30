@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAWKEYE // Minimal Domain Radar</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/hawkeye.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="8" />
+          <circle cx="12" cy="12" r="2" fill="currentColor" />
+          <line x1="12" y1="1" x2="12" y2="5" />
+          <line x1="12" y1="19" x2="12" y2="23" />
+          <line x1="1" y1="12" x2="5" y2="12" />
+          <line x1="19" y1="12" x2="23" y2="12" />
+        </svg>
+        <span class="brand-name">HAWKEYE</span>
+        <span class="brand-sys">// HAWKEYE.SYS</span>
+      </a>
+      <span class="brand-sys">{{ engine }}</span>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="hero">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>PRECISION TARGETING // ZERO BLOAT</span>
+      </div>
+
+      <h1 class="hero-title">
+        One shot. Every <span class="grad-accent">live domain.</span>
+      </h1>
+
+      <p class="hero-sub">
+        Select an interface mode below. Both run on the same live OSINT, SSL SAN, and gateway-crawling core.
+      </p>
+    </section>
+
+    <div class="pill-grid">
+      <!-- BLUE PILL: MINIMAL QUICK FINDER -->
+      <a href="/user" class="pill-card">
+        <span class="reticle r-tl"></span><span class="reticle r-tr"></span>
+        <span class="reticle r-bl"></span><span class="reticle r-br"></span>
+        <div class="pill-tag"><span class="pill-dot blue"></span> BLUE PILL // QUICK FINDER</div>
+        <h2>Minimal Domain Radar</h2>
+        <p>Enter a brand or site name to surface deduplicated working URLs, active mirrors, and optional 1-line IP/SSL telemetry.</p>
+        <span class="pill-action">Launch Quick Finder &rarr;</span>
+      </a>
+
+      <!-- RED PILL: VERBOSE ADMIN HUD -->
+      <a href="/admin" class="pill-card red-choice">
+        <span class="reticle r-tl"></span><span class="reticle r-tr"></span>
+        <span class="reticle r-bl"></span><span class="reticle r-br"></span>
+        <div class="pill-tag"><span class="pill-dot red"></span> RED PILL // ADMIN HUD</div>
+        <h2>Verbose Recon Console</h2>
+        <p>Inspect every step under the hood—live OSINT API timings, DNS NXDOMAIN failures, HTTP/WAF status codes, and favicon hashes.</p>
+        <span class="pill-action">Launch Admin HUD &rarr;</span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    HAWKEYE TACTICAL RADAR &middot; ZERO INSTALL &middot; REAL-TIME STREAM
+  </footer>
+</body>
+</html>

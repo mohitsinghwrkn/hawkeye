@@ -1,0 +1,5 @@
+flask
+gunicorn
+gevent
+curl_cffi
+urllib3
